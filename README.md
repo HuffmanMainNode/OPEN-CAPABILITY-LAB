@@ -4,32 +4,25 @@
 
 OPEN-CAPABILITY-LAB is a Linux-first framework for investigating documented technology capabilities and independently implementing, testing, and benchmarking legitimate open alternatives.
 
-The first increment is intentionally small: a dependency-light command-line tool for creating and structurally validating research dossiers. This is the foundation of a repeatable research-to-release workflow, not a claim that any proprietary system has already been reproduced.
+The initial increment is a dependency-light command-line tool for creating and structurally validating research dossiers. It is a research workflow foundation, not a claim that any proprietary system has already been reproduced or that the project is security-certified.
 
-## Current release direction
+## Current engineering status
 
-**Version:** 0.1.0 development  
-**Status:** Initial CLI scaffold; automated CI has been configured but must pass before a release is called validated.  
-**Platform:** Linux first  
-**Runtime:** Python 3.11+
+- **Version:** 0.1.0 development
+- **Runtime:** Python 3.11+
+- **Primary platform:** Linux
+- **CI:** Ubuntu matrix for Python 3.11, 3.12, and 3.13
+- **Implemented:** dossier creation and structural validation, including safe refusal to overwrite existing files and symlinks
+- **Security pack:** cryptographic engineering policy, security assurance gates, and evidence provenance guidance
+- **Not yet established:** independent clean-host installation evidence, target capability reconstruction, formal security audit, or production certification
 
-### Initial commands
+## Install and use
 
-Install from a clone:
+From a clone:
 
 ```bash
 python -m pip install -e .
-```
-
-Create a dossier:
-
-```bash
 ocl new-dossier dossiers/OCL-0001.md --title "Capability under investigation"
-```
-
-Validate its required structure:
-
-```bash
 ocl validate-dossier dossiers/OCL-0001.md
 ```
 
@@ -40,7 +33,18 @@ python -m pip install pytest
 python -m pytest -q
 ```
 
-The validator checks required sections. It does not verify the truth, quality, legality, or completeness of the research contained in a dossier; human review and evidence remain necessary.
+The dossier validator checks required headings only. It does not establish that the research is accurate, lawful, complete, or secure. Human review and supporting evidence remain mandatory.
+
+## Engineering and cryptographic requirements
+
+Every investigated capability must have a threat model and security requirements. Where cryptography is relevant, the implementation must use established standards and maintained libraries, document key and nonce lifecycle, authenticate data correctly, and include adversarial tests. Custom cryptographic primitives are prohibited.
+
+Read:
+- [Cryptographic engineering standard](docs/CRYPTOGRAPHIC-ENGINEERING.md)
+- [Security assurance and release gates](docs/SECURITY-ASSURANCE.md)
+- [Evidence provenance data pack](docs/EVIDENCE-PROVENANCE.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Research and reconstruction method](docs/METHOD.md)
 
 ## Research method
 
@@ -48,7 +52,7 @@ The validator checks required sections. It does not verify the truth, quality, l
 2. Use public documentation, published research, standards, permitted APIs, and authorized test environments.
 3. Describe observable behavior and constraints.
 4. Review existing alternatives, licenses, access conditions, privacy, and safety.
-5. Write a testable capability contract.
+5. Write a testable capability contract and threat model.
 6. Develop an independent implementation.
 7. Validate reproducibly and benchmark fairly.
 8. Publish source, evidence, limitations, and deployment instructions.
@@ -59,15 +63,10 @@ We do not seek stolen or leaked source code, confidential information, credentia
 
 - `src/open_capability_lab/` — CLI implementation
 - `tests/` — automated tests
-- `docs/ARCHITECTURE.md` — current design and planned extensions
-- `docs/METHOD.md` — research and reconstruction process
+- `docs/` — architecture, method, cryptographic engineering, security assurance, and provenance
 - `benchmarks/` — benchmark reporting requirements
-- `examples/` — future reproducible examples
+- `examples/` — reproducible examples
 - `.github/workflows/tests.yml` — Ubuntu-only CI
-
-## Roadmap
-
-The planned progression is dossier metadata and schema validation, evidence provenance, experiment manifests, benchmark execution, and reusable adapters. These remain planned until implemented and tested.
 
 ## Campaign alignment
 
