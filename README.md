@@ -11,7 +11,7 @@ The initial increment is a dependency-light command-line tool for creating and s
 - **Version:** 0.1.0 development
 - **Runtime:** Python 3.11+
 - **Primary platform:** Linux
-- **CI:** Ubuntu matrix for Python 3.11, 3.12, and 3.13
+- **CI:** Ubuntu and Windows matrix for Python 3.11, 3.12, and 3.13
 - **Implemented:** dossier creation and structural validation, including safe refusal to overwrite existing files and symlinks
 - **Security pack:** cryptographic engineering policy, security assurance gates, and evidence provenance guidance
 - **Not yet established:** independent clean-host installation evidence, target capability reconstruction, formal security audit, or production certification
@@ -66,7 +66,7 @@ We do not seek stolen or leaked source code, confidential information, credentia
 - `docs/` — architecture, method, cryptographic engineering, security assurance, and provenance
 - `benchmarks/` — benchmark reporting requirements
 - `examples/` — reproducible examples
-- `.github/workflows/tests.yml` — Ubuntu-only CI
+- `.github/workflows/tests.yml` — Linux and Windows CI
 
 ## Campaign alignment
 
