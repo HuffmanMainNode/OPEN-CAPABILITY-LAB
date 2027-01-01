@@ -10,10 +10,11 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-latest, windows-latest]
         python-version: ["3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v4
@@ -30,6 +31,4 @@ jobs:
       - name: Verify installed command
         run: |
           ocl --help
-          mkdir -p /tmp/ocl-validation
-          ocl new-dossier /tmp/ocl-validation/check.md --title "CI smoke test"
-          ocl validate-dossier /tmp/ocl-validation/check.md
+          python -c "import pathlib,tempfile,subprocess; p=pathlib.Path(tempfile.mkdtemp())/'check.md'; subprocess.check_call(['ocl','new-dossier',str(p),'--title','CI smoke test']); subprocess.check_call(['ocl','validate-dossier',str(p)])"
